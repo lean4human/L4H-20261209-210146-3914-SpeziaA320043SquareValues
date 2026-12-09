@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}.",
+      "id": "sequence_definition",
+      "lean_fragment": "  ∑ k ∈ Finset.Icc 1 n,\n    (n + 1 - k) ^ 2 * k / (Nat.gcd (n + 1 - k) k) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the term of OEIS A320043 defined by",
+      "id": "positive_index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each summand, $d=\\gcd(n+1-k,k)$ is positive and $d^3$ divides $(n+1-k)^2k$, so the quotient is exact.",
+      "id": "exact_quotient",
+      "lean_fragment": "  ∑ k ∈ Finset.Icc 1 n,\n    (n + 1 - k) ^ 2 * k / (Nat.gcd (n + 1 - k) k) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The square root $m$ ranges over $\\mathbb{N}$.",
+      "id": "natural_square_root",
+      "lean_fragment": "∀ m : ℕ, a320043Value n = m ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall n,m\\in\\mathbb{N},\\quad\n\\bigl(n\\ge 1\\ \\land\\ a(n)=m^2\\bigr)\n\\ \\Longrightarrow\\ n\\in\\{1,6,96\\}.",
+      "id": "square_exclusion",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ m : ℕ, a320043Value n = m ^ 2 → n = 1 ∨ n = 6 ∨ n = 96",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8365ce4882ae821c8153cc4099b8fb79a0e3b442",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the historical implication with the first OEIS formula and the offset starting at 1. A proof of its negation settles the registered conjecture.",
+      "credit": "Stefano Spezia proposed the conjecture and reported a counterexample on November 16, 2026. OEIS credits Wenlin Zhang and Haobo Ma for the linked Lean formalization.",
+      "motivation": "A320043 adds the entries in each row of A322550. Spezia asked whether a square row sum forces the positive row index to be one of 1, 6, and 96.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the term of OEIS A320043 defined by\n$$\na(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}.\n$$\n\nIs Spezia’s conjecture true? Its assertion is\n$$\n\\forall n,m\\in\\mathbb{N},\\quad\n\\bigl(n\\ge 1\\ \\land\\ a(n)=m^2\\bigr)\n\\ \\Longrightarrow\\ n\\in\\{1,6,96\\}.\n$$",
+      "title": "Stefano Spezia’s perfect-square exclusion conjecture for OEIS A320043"
+    },
+    "zh": {
+      "contribution": "Lean 以 OEIS 第一条公式及从 1 开始的下标表达历史猜想的蕴含式。证明该蕴含式的全称断言为假即可解决登记命题。",
+      "credit": "Stefano Spezia 提出猜想，并于 2026 年 11 月 16 日报告反例。OEIS 将链接的 Lean 形式化署名给 Wenlin Zhang 和 Haobo Ma。",
+      "motivation": "OEIS A320043 记录三角阵 A322550 的各行之和。Spezia 问的是，当行和为完全平方数时，正下标是否只能取 1、6、96。",
+      "statement": "对每个正整数 $n$，按 OEIS A320043 的公式定义数列项\n$$\na(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}.\n$$\n\nSpezia 的下述猜想是否成立？\n$$\n\\forall n,m\\in\\mathbb{N},\\quad\n\\bigl(n\\ge 1\\ \\land\\ a(n)=m^2\\bigr)\n\\ \\Longrightarrow\\ n\\in\\{1,6,96\\}.\n$$",
+      "title": "Stefano Spezia 的 OEIS A320043 完全平方数排除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210146-3914-SpeziaA320043SquareValues",
+  "review_scope": {
+    "boundary_cases": "The row for n = 1 has one summand. The guard removes n = 0, and both endpoints of the summation interval are included.",
+    "correspondence": {
+      "conclusion": "Every index that satisfies the two conditions belongs to the list 1, 6 and 96, expressed as three equalities joined by disjunction.",
+      "correspondence": "The frozen English formula and the two publication translations use the same domain, factors, exponents and implication as the Lean definition and proposition.",
+      "definitions": "The sequence is the sum of the squared first factor times the second factor divided by the cube of their gcd, with the inclusive range in the first FORMULA.",
+      "hypotheses": "The index is positive and the row value equals the square of a natural root. The two conditions are expressed as nested implications in Lean.",
+      "reviewer": "site-review-bBttmN9Bf1-vfnWXswVOH8lNbU6SjKV0Nx2-It2tMB0",
+      "scope": "This review concerns the first COMMENTS conjecture. The second COMMENTS item records the later disproof and gives a result for the slice where n + 1 is prime.",
+      "source_statement": "OEIS A320043 revision 65, line 11, preserves the historical square-exclusion conjecture also quoted for revision 43 in the fixed upstream note."
+    },
+    "dependencies": "The first FORMULA and OFFSET determine the encoding. Exact division follows from gcd divisibility on the summation range, and the target uses Mathlib finite sums and natural arithmetic.",
+    "domains": "The index n, summation variable k, row value a(n), and root m are natural numbers. The index n starts at 1 and k runs from 1 to n inclusive.",
+    "nonvacuity": "At the first index the OEIS value is 1, so the antecedent holds for n = 1 and m = 1. The implication quantifies across all positive indices.",
+    "preparer": "site-publication-8365ce4882ae821c8153cc4099b8fb79a0e3b442",
+    "reviewer": "site-review-bBttmN9Bf1-vfnWXswVOH8lNbU6SjKV0Nx2-It2tMB0",
+    "source_sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50",
+    "target_digest": "374d94ed99f636b7f2a487720f198581355a68f9e6c869254974fbbf192df8de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "OEIS A320043, original conjecture in COMMENTS (%C), attested for revision 43 by the pinned source note and retained as the first COMMENTS item of revision 65. The first FORMULA (%F) defines the terms and OFFSET (%O) gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia reported $a(708158976)=144767444036350576^2$ in the second COMMENTS item on November 16, 2026. This additional square refutes the entire exclusion. OEIS also links Spezia’s written disproof and credits Wenlin Zhang and Haobo Ma for the Lean formalization. The fixed TrureTuring result certifies the same counterexample. The original conjecture’s exact posting date is unverified.",
+    "revision": "8365ce4882ae821c8153cc4099b8fb79a0e3b442",
+    "sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50"
+  },
+  "source_digest": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50",
+  "sources": {
+    "README.md": {
+      "sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The first formula in OEIS A320043. The source domain is enforced below. -/\ndef a320043Value (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.Icc 1 n,\n    (n + 1 - k) ^ 2 * k / (Nat.gcd (n + 1 - k) k) ^ 3\n\n/-- The historical square-exclusion conjecture in OEIS A320043. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ m : ℕ, a320043Value n = m ^ 2 → n = 1 ∨ n = 6 ∨ n = 96\n",
+    "state": "preparing",
+    "target_digest": "374d94ed99f636b7f2a487720f198581355a68f9e6c869254974fbbf192df8de"
+  },
+  "target_id": "proposition"
+}
