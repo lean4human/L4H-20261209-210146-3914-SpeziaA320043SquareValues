@@ -24,6 +24,30 @@
           "value": "这条猜想询问，经最大公约数归一化的行和是否只在所列三个正下标处取到完全平方数。找到任意一个额外的平方下标即可判定该断言。"
         }
       },
+      "review": {
+        "boundary_cases": "The row for n = 1 has one summand. The guard removes n = 0, and both endpoints of the summation interval are included.",
+        "correspondence": {
+          "conclusion": "Every index that satisfies the two conditions belongs to the list 1, 6 and 96, expressed as three equalities joined by disjunction.",
+          "correspondence": "The frozen English formula and the two publication translations use the same domain, factors, exponents and implication as the Lean definition and proposition.",
+          "definitions": "The sequence is the sum of the squared first factor times the second factor divided by the cube of their gcd, with the inclusive range in the first FORMULA.",
+          "hypotheses": "The index is positive and the row value equals the square of a natural root. The two conditions are expressed as nested implications in Lean.",
+          "reviewer": "site-review-bBttmN9Bf1-vfnWXswVOH8lNbU6SjKV0Nx2-It2tMB0",
+          "scope": "This review concerns the first COMMENTS conjecture. The second COMMENTS item records the later disproof and gives a result for the slice where n + 1 is prime.",
+          "source_statement": "OEIS A320043 revision 65, line 11, preserves the historical square-exclusion conjecture also quoted for revision 43 in the fixed upstream note."
+        },
+        "dependencies": "The first FORMULA and OFFSET determine the encoding. Exact division follows from gcd divisibility on the summation range, and the target uses Mathlib finite sums and natural arithmetic.",
+        "domains": "The index n, summation variable k, row value a(n), and root m are natural numbers. The index n starts at 1 and k runs from 1 to n inclusive.",
+        "evidence": {
+          "audit_sha256": "7b4fa339feed13b270f97197b7e0a18c606899c83a43a7abb8f32910e800705a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3dc8fb3873af362d889f971435844be52e707ff63765c3616c0b50ede358737"
+        },
+        "nonvacuity": "At the first index the OEIS value is 1, so the antecedent holds for n = 1 and m = 1. The implication quantifies across all positive indices.",
+        "preparer": "site-publication-8365ce4882ae821c8153cc4099b8fb79a0e3b442",
+        "reviewer": "site-review-bBttmN9Bf1-vfnWXswVOH8lNbU6SjKV0Nx2-It2tMB0",
+        "source_sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50",
+        "target_digest": "374d94ed99f636b7f2a487720f198581355a68f9e6c869254974fbbf192df8de"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "8365ce4882ae821c8153cc4099b8fb79a0e3b442",
         "sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "374d94ed99f636b7f2a487720f198581355a68f9e6c869254974fbbf192df8de"
     }
   }
