@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210146-3914-SpeziaA320043SquareValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the term of OEIS A320043 defined by\n$$\na(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}.\n$$\n\nIs Spezia’s conjecture true? Its assertion is\n$$\n\\forall n,m\\in\\mathbb{N},\\quad\n\\bigl(n\\ge 1\\ \\land\\ a(n)=m^2\\bigr)\n\\ \\Longrightarrow\\ n\\in\\{1,6,96\\}.\n$$",
+          "title": "Stefano Spezia’s perfect-square exclusion conjecture for OEIS A320043",
+          "value": "The conjecture asks whether a gcd-normalized row sum is a perfect square only at the three listed positive indices. A single square at any further index settles the question."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，按 OEIS A320043 的公式定义数列项\n$$\na(n)=\\sum_{k=1}^{n}\\frac{(n+1-k)^2k}{\\gcd(n+1-k,k)^3}.\n$$\n\nSpezia 的下述猜想是否成立？\n$$\n\\forall n,m\\in\\mathbb{N},\\quad\n\\bigl(n\\ge 1\\ \\land\\ a(n)=m^2\\bigr)\n\\ \\Longrightarrow\\ n\\in\\{1,6,96\\}.\n$$",
+          "title": "Stefano Spezia 的 OEIS A320043 完全平方数排除猜想",
+          "value": "这条猜想询问，经最大公约数归一化的行和是否只在所列三个正下标处取到完全平方数。找到任意一个额外的平方下标即可判定该断言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "OEIS A320043, original conjecture in COMMENTS (%C), attested for revision 43 by the pinned source note and retained as the first COMMENTS item of revision 65. The first FORMULA (%F) defines the terms and OFFSET (%O) gives the starting index.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia reported $a(708158976)=144767444036350576^2$ in the second COMMENTS item on November 16, 2026. This additional square refutes the entire exclusion. OEIS also links Spezia’s written disproof and credits Wenlin Zhang and Haobo Ma for the Lean formalization. The fixed TrureTuring result certifies the same counterexample. The original conjecture’s exact posting date is unverified.",
+        "revision": "8365ce4882ae821c8153cc4099b8fb79a0e3b442",
+        "sha256": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50"
+      },
+      "state": "preparing",
+      "target_digest": "374d94ed99f636b7f2a487720f198581355a68f9e6c869254974fbbf192df8de"
+    }
+  }
 }
