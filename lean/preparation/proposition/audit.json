@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.Icc includes the endpoints k = 1 and k = n, and at n = 1 the sum contains the sole term k = 1.",
+      "clause": "sequence_definition",
+      "conclusion": "The Lean sum defines precisely the row value a(n) that is tested for being a square.",
+      "definitions": "The first OEIS formula gives the square of n plus 1 minus k, multiplied by k and divided by the cube of the gcd of the two factors.",
+      "dependencies": "Finset.Icc and Nat.gcd encode the finite interval and greatest common divisor in the first OEIS formula.",
+      "hypotheses": "The positive index and the bounds on k ensure that both n plus 1 minus k and k are positive.",
+      "nonvacuity": "At n = 1 the only summand is 1, in agreement with the first data term of OEIS A320043.",
+      "quantifiers": "For every positive natural n, the sum visits each integer k in the inclusive range from 1 through n.",
+      "scope_and_credit": "This is Spezia’s first FORMULA item in A320043, as retained on line 17 of revision 65.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n = 1 is included. The guard excludes the empty row of the Lean definition at n = 0.",
+      "clause": "positive_index",
+      "conclusion": "A positive index with a square value is subject to the disjunction of the three named indices.",
+      "definitions": "The natural type includes zero. The guard 1 ≤ n gives the source index domain from the first OFFSET component.",
+      "dependencies": "The first OFFSET component in the source supplies the lower bound. Lean’s natural order expresses it.",
+      "hypotheses": "Every application of the conjecture to n requires 1 ≤ n, and the bound allows every positive index.",
+      "nonvacuity": "The sequence starts at index 1, and the quantified range includes both this index and every larger index.",
+      "quantifiers": "Lean quantifies over all natural n and the implication guard specifies the positive ones.",
+      "scope_and_credit": "The positive-index domain serves the original COMMENTS conjecture and follows A320043 revision 65, line 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint k = 1 or k = n, one gcd argument is 1, so the denominator is 1.",
+      "clause": "exact_quotient",
+      "conclusion": "The Lean natural quotient equals the integer u₀²v₀ appearing as the value of the source fraction.",
+      "definitions": "Set u = n + 1 − k, v = k and d = gcd(u,v). Writing u = d u₀ and v = d v₀ makes u²v equal to d³ u₀²v₀.",
+      "dependencies": "The correspondence uses basic gcd divisibility and positivity. The bound k ≤ n makes natural subtraction ordinary subtraction here.",
+      "hypotheses": "The bounds give u ≥ 1 and v ≥ 1, so d is positive. The gcd divides both u and v.",
+      "nonvacuity": "The singleton row at n = 1 contains an exact quotient, and the same divisibility argument applies in every positive row.",
+      "quantifiers": "The exact-division assertion applies to each k in the summation for every positive n.",
+      "scope_and_credit": "Exactness explains the implementation of Spezia’s formula. This property follows from the summation bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural root m = 0 is permitted. Each positive row has a positive k = 1 term, so it cannot have value zero.",
+      "clause": "natural_square_root",
+      "conclusion": "Every natural witness for the square equality leads to the same three-index disjunction.",
+      "definitions": "The equality a320043Value n = m ^ 2 states that the row sum is a perfect square. A square of an integer also has a natural root, given by its absolute value.",
+      "dependencies": "Natural exponentiation gives the ordinary square, and the preceding sequence definition supplies its left-hand side.",
+      "hypotheses": "This implication assumes a positive n and a square equality for the chosen m.",
+      "nonvacuity": "The row at n = 1 has the square witness m = 1, so the square equality is attained in the specified domain.",
+      "quantifiers": "For every allowed n, Lean quantifies over each natural m, including zero.",
+      "scope_and_credit": "The natural-root encoding expresses the perfect-square test in Spezia’s first COMMENTS item, line 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each listed index meets its own disjunct, while the offset excludes index zero from the implication.",
+      "clause": "square_exclusion",
+      "conclusion": "The target requires that every square index lie among 1, 6 and 96. A positive square index outside that set falsifies the implication.",
+      "definitions": "In Lean the three disjunctive equalities encode membership of n in the set containing 1, 6 and 96.",
+      "dependencies": "The implication refers to the first OEIS formula and offset. Its statement makes sense independently of the later result for prime n + 1.",
+      "hypotheses": "An application needs both 1 ≤ n and a(n) = m². There is no primality condition on n + 1 in the historical conjecture.",
+      "nonvacuity": "The square witness at the first index demonstrates a case with both antecedent conditions satisfied.",
+      "quantifiers": "The implication ranges over all natural n and m, with the positive-index guard and square equality in the antecedent.",
+      "scope_and_credit": "The first COMMENTS item is Spezia’s conjecture. Spezia’s later counterexample and the Lean work credited to Zhang and Ma are distinct contributions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3dc8fb3873af362d889f971435844be52e707ff63765c3616c0b50ede358737",
+  "repository": "lean4human/L4H-20261209-210146-3914-SpeziaA320043SquareValues",
+  "reviewer_operation": "site-review-bBttmN9Bf1-vfnWXswVOH8lNbU6SjKV0Nx2-It2tMB0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete first COMMENTS item of OEIS A320043 revision 65 against the frozen README and Lean target, using the first FORMULA and the first OFFSET component from the same record. The target includes the whole finite sum and exact gcd quotient, all positive indices, all natural witnesses for square values, and the one-way exclusion with its three listed exceptions. The dated second COMMENTS item supplies a later answer and a separate prime-index result.",
+  "source_digest": "c57dce8e87cb5e768736d1071ee7395523c0f3d6f34e1877f4bf201f13f56b50",
+  "target_id": "proposition"
+}
